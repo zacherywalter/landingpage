@@ -1,5 +1,6 @@
 # landingpage
-serve at port 80 to route viewers on to the various parts of the server
+primitive html to serve server contents at port 80 
+to route viewers happily to server services
 
 ### setup
 ```bash
