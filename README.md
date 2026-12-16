@@ -5,12 +5,12 @@ serve at port 80 to route viewers on to the various parts of the server
 ```bash
 cd $HOME
 git clone https://github.com/zacherywalter/landingpage
-# serve landingpage with:
-# python -m http.server 80
+# serve landingpage by hand with:
+# sudo python3 -m http.server 80 --directory "$HOME/landingpage"
 
-# add some lines to crontab
-line="@reboot sudo python -m http.server 80 --directory /$HOME/landingpage"
-(crontab -u $(whoami) -l; echo "$line" ) | crontab -u $(whoami) -
-     
+# start it at boot: port 80 needs root, so add the line to root's crontab
+# ($HOME is expanded now, to your home, not root's)
+line="@reboot /usr/bin/python3 -m http.server 80 --directory $HOME/landingpage"
+(sudo crontab -l 2>/dev/null; echo "$line") | sudo crontab -
 ```
 
